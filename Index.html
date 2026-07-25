@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chase Tweaks | Premium PC & Console Optimizations</title>
+
+<style>
+:root{
+    --bg:#000000;
+    --primary:#111111;
+    --card-bg: rgba(12, 12, 12, 0.85);
+    --glow: #ffffff;
+    --discord-glow: #5865F2;
+    --featured-glow: #00e5ff;
+    --vip-glow: #ff0077;
+    --free-glow: #00ff88;
+    --text: #ffffff;
+    --text-muted: #888888;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body{
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* --- BACKGROUND GRID ANIMATION --- */
+body::before{
+    content: "";
+    position: fixed;
+
+    width: 200%;
+    height: 200%;
+    background: 
+        radial-gradient(circle, var(--glow) 0%, transparent 12%),
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 150px 150px, 40px 40px, 40px 40px;
+    animation: moveGrid 18s linear infinite;
+    opacity: .07;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes moveGrid{
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-150px, -150px); }
+}
+
+/* --- HERO SECTION --- */
+.hero{
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.logo-container {
+    max-width: 600px;
+    width: 90%;
+    margin-bottom: 20px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.15);
+}
+
+.site-logo {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-top: 15px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.hero p{
+    margin-top: 10px;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+}
+
+.button{
+    margin-top: 30px;
+    padding: 16px 45px;
+    background: var(--primary);
+    color: white;
+    border: 2px solid var(--glow);
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.button:hover{
+    transform: scale(1.05);
+    background: #ffffff;
+    color: #000000;
+    box-shadow: 0 0 35px var(--glow);
+}
+
+/* --- STORE SECTION --- */
+.products-section {
+    position: relative;
+    z-index: 2;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+}
+
+.category-title {
+    font-size: 1.8rem;
+    margin: 40px 0 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    padding-bottom: 10px;
+}
+
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+/* --- CARDS --- */
+.card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    padding: 30px 22px;
+    width: 100%;
+    max-width: 360px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--glow);
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.25);
+}
+
+/* Featured, VIP, & Free Styling */
+.card.featured {
+    border: 2px solid var(--featured-glow);
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
+}
+.card.vip {
+    border: 2px solid var(--vip-glow);
+    box-shadow: 0 0 20px rgba(255, 0, 119, 0.2);
+}
+.card.free {
+    border: 2px solid var(--free-glow);
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+}
+
+.badge {
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    background: var(--glow);
+    color: #000;
+    font-size: 0.7rem;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 12px;
+    text-transform: uppercase;
+}
+
+.badge.featured-badge { background: var(--featured-glow); }
+.badge.vip-badge { background: var(--vip-glow); color: #fff; }
+.badge.free-badge { background: var(--free-glow); }
+
+.card h3 { font-size: 1.35rem; margin-bottom: 8px; }
+.card .price { font-size: 1.8rem; font-weight: bold; margin-bottom: 12px; color: var(--glow); }
+
+.card.featured .price { color: var(--featured-glow); }
+.card.vip .price { color: var(--vip-glow); }
+.card.free .price { color: var(--free-glow); }
+
+.card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; margin-bottom: 20px; }
+
+.card .card-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary);
+    color: #fff;
+    border: 1px solid var(--glow);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: bold;
+    transition: 0.3s;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: center;
+    display: inline-block;
+}
+
+.card .card-btn:hover {
+    background: #ffffff;
+    color: #000000;
+}
+
+.card.featured .card-btn { border-color: var(--featured-glow); }
+.card.featured .card-btn:hover { background: var(--featured-glow); color: #000; }
+
+.card.vip .card-btn { border-color: var(--vip-glow); }
+.card.vip .card-btn:hover { background: var(--vip-glow); color: #fff; }
+
+.card.free .card-btn { border-color: var(--free-glow); }
+.card.free .card-btn:hover { background: var(--free-glow); color: #000; }
+
+/* --- DISCORD BANNER --- */
+.discord-wrapper {
+    width: 100%;
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+}
+
+.discord-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 1140px;
+    padding: 16px;
+    background: #5865F2;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(88, 101, 242, 0.4);
+}
+
+.discord-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px var(--discord-glow);
+}
+
+/* --- MODAL POPUP --- */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(10px);
+    display: flex; justify-content: center; align-items: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+}
+
+.modal-overlay.active { opacity: 1; pointer-events: all; }
+
+.modal {
+    background: #0d0d0d;
+    border: 1px solid var(--glow);
+    box-shadow: 0 0 30px var(--glow);
+    padding: 30px;
+    border-radius: 16px;
+    width: 90%; max-width: 400px;
+    text-align: center;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute; top: 15px; right: 15px;
+    background: none; border: none;
+    color: var(--text-muted); font-size: 1.5rem; cursor: pointer;
+}
+
+.modal-buy-btn {
+    display: inline-block;
+    width: 100%; padding: 12px 0; margin-top: 20px;
+    background: #ffffff; color: #000000;
+    text-decoration: none; border-radius: 8px;
+    font-weight: bold; text-transform: uppercase;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+  <div class="logo-container">
+    <img src="logo.jpg" alt="Chase Tweaks Logo" class="site-logo">
+  </div>
+  <h1>Chase Tweaks</h1>
+  <p>High Performance FPS & Input Latency Optimizations</p>
+  <button class="button" onclick="scrollToStore()">Explore Catalog</button>
+</div>
+
+<section class="products-section" id="store">
+
+    <h2 class="category-title">⚡ PC Optimization Suites</h2>
+    <div class="grid">
+        
+        <div class="card">
+            <h3>Fortnite FPS Optimizer</h3>
+            <div class="price">$16.00</div>
+            <p>High performance power plan & automatic system temp clearing.</p>
+            <button class="card-btn" onclick="openCheckout('Fortnite FPS Optimizer', '$16.00', '#')">Get $16 Pack</button>
+        </div>
+
+        <div class="card">
+            <h3>CPU High-Performance Optimizer</h3>
+            <div class="price">$16.00</div>
+            <p>Disables CPU core parking and locks processor throttling at 100%.</p>
+            <button class="card-btn" onclick="openCheckout('CPU Optimizer', '$16.00', '#')">Get $16 Pack</button>
+        </div>
+
+        <div class="card">
+            <h3>Premium Ping Optimizer</h3>
+            <div class="price">$19.00</div>
+            <p>Winsock catalog reset, TCP/IP tuning, and ECN capability enabler.</p>
+            <button class="card-btn" onclick="openCheckout('Ping Optimizer', '$19.00', '#')">Get $19 Pack</button>
+        </div>
+
+        <div class="card featured">
+            <span class="badge featured-badge">MOST POPULAR</span>
+            <h3>Premier Utility Pack</h3>
+            <div class="price">$36.00</div>
+            <p>Full 10-tweak suite: Ping stabilization, zero input delay, power plan, and Discord priority access.</p>
+            <button class="card-btn" onclick="openCheckout('Premier Utility Pack', '$36.00', '#')">Get $36 Pack</button>
+        </div>
+
+        <div class="card vip">
+            <span class="badge vip-badge">MASTER SUITE</span>
+            <h3>VIP Master Suite</h3>
+            <div class="price">$50.00</div>
+            <p>Full access to the All-In-One VIP Master Control Panel + 1-on-1 Discord manual tuning call.</p>
+            <a href="vip.html" class="card-btn">Launch VIP Panel ($50)</a>
+        </div>
+
+    </div>
+
+    <h2 class="category-title">🎮 Console & Hardware Tweaks</h2>
+    <div class="grid">
+
+        <div class="card">
+            <h3>Xbox Optimization Suite</h3>
+            <div class="price">$14.00</div>
+            <p>120Hz display pass-through, zero-delay network routing, and storage cache guide.</p>
+            <a href="xbox.html" class="card-btn">Open $14 Xbox Suite</a>
+        </div>
+
+        <div class="card">
+            <h3>PS4 & PS5 Console Optimizer</h3>
+            <div class="price">$20.00</div>
+            <p>Interactive input & display response tuning guide for PlayStation consoles.</p>
+            <a href="console.html" class="card-btn">Open $20 PS Suite</a>
+        </div>
+
+        <div class="card">
+            <h3>Keyboard Response Suite</h3>
+            <div class="price">$23.00</div>
+            <p>FilterKeys registry delay tuner, live key response tester, and NKRO checker.</p>
+            <a href="keyboard.html" class="card-btn">Open $23 Keyboard Suite</a>
+        </div>
+
+    </div>
+
+    <h2 class="category-title">🛠️ Tools & Diagnostics</h2>
+    <div class="grid">
+
+        <div class="card free">
+            <span class="badge free-badge">FREE</span>
+            <h3>2D Aim Trainer</h3>
+            <div class="price">$0.00</div>
+            <p>Free interactive target switching game to warm up your mechanical aim.</p>
+            <a href="aimtrainer.html" class="card-btn">Play Free Aim Trainer</a>
+        </div>
+
+        <div class="card">
+            <h3>Controller Tester & Drift Check</h3>
+            <div class="price">$6.00</div>
+            <p>Live Gamepad API input diagnostic for buttons, sticks, and stick drift check.</p>
+            <a href="tester.html" class="card-btn">Open $6 Controller Tool</a>
+        </div>
+
+        <div class="card">
+            <h3>Aim Tracker & Accuracy Tool</h3>
+            <div class="price">$14.00</div>
+            <p>Shots fired accuracy calculator and performance rating engine.</p>
+            <a href="aim.html" class="card-btn">Open $14 Aim Tracker</a>
+        </div>
+
+    </div>
+
+    <div class="discord-wrapper">
+        <a href="https://discord.gg/9R4xJ9YJN" class="discord-btn" target="_blank">
+            💬 Join Our Discord Community
+        </a>
+    </div>
+
+</section>
+
+<div class="modal-overlay" id="checkoutModal">
+    <div class="modal">
+        <button class="close-btn" onclick="closeCheckout()">&times;</button>
+        <h2 id="modalTitle">Product</h2>
+        <p id="modalPrice" style="font-size: 1.6rem; color: var(--glow); margin: 10px 0;"></p>
+        <p>Ready to upgrade your gaming performance?</p>
+        <a href="#" id="modalPaymentBtn" class="modal-buy-btn" target="_blank">Proceed to Checkout</a>
+    </div>
+</div>
+
+<script>
+    function scrollToStore() {
+        document.getElementById('store').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    const modal = document.getElementById('checkoutModal');
+
+    function openCheckout(item, price, link) {
+        document.getElementById('modalTitle').innerText = item;
+        document.getElementById('modalPrice').innerText = price;
+        document.getElementById('modalPaymentBtn').href = link;
+        modal.classList.add('active');
+    }
+
+    function closeCheckout() {
+        modal.classList.remove('active');
+    }
+
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeCheckout();
+    });
+</script>
+
+</body>
+</html>
